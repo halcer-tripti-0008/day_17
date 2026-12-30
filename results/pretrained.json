@@ -1,0 +1,480 @@
+{
+  "day": 17,
+  "task": "binary sentiment classification (SST-2: POSITIVE vs NEGATIVE)",
+  "model_id": "distilbert-base-uncased-finetuned-sst-2-english",
+  "model_revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+  "model_revision_source": "huggingface_hub.model_info().sha",
+  "model": {
+    "id": "distilbert-base-uncased-finetuned-sst-2-english",
+    "architecture": {
+      "pattern": "encoder-only",
+      "family": "DistilBERT",
+      "attention": "bidirectional self-attention (no causal mask)",
+      "model_type": "distilbert",
+      "hidden_size": 768,
+      "n_layers": 6,
+      "n_heads": 12,
+      "intermediate_size": 3072,
+      "max_position_embeddings": 512,
+      "vocab_size": 30522,
+      "num_labels": 2,
+      "id2label": {
+        "0": "NEGATIVE",
+        "1": "POSITIVE"
+      },
+      "label2id": {
+        "NEGATIVE": 0,
+        "POSITIVE": 1
+      },
+      "activation": "gelu",
+      "dropout": 0.1,
+      "attention_dropout": 0.1,
+      "layer_norm_eps": null,
+      "positional_encoding": "learned positional embeddings"
+    },
+    "param_count": 66955010,
+    "raw_config": {
+      "transformers_version": "5.27.1",
+      "architectures": [
+        "DistilBertForSequenceClassification"
+      ],
+      "output_hidden_states": false,
+      "return_dict": true,
+      "dtype": "float32",
+      "chunk_size_feed_forward": 0,
+      "is_encoder_decoder": false,
+      "id2label": {
+        "0": "NEGATIVE",
+        "1": "POSITIVE"
+      },
+      "label2id": {
+        "NEGATIVE": 0,
+        "POSITIVE": 1
+      },
+      "problem_type": null,
+      "vocab_size": 30522,
+      "max_position_embeddings": 512,
+      "sinusoidal_pos_embds": false,
+      "n_layers": 6,
+      "n_heads": 12,
+      "dim": 768,
+      "hidden_dim": 3072,
+      "dropout": 0.1,
+      "attention_dropout": 0.1,
+      "activation": "gelu",
+      "initializer_range": 0.02,
+      "qa_dropout": 0.1,
+      "seq_classif_dropout": 0.2,
+      "pad_token_id": 0,
+      "eos_token_id": null,
+      "bos_token_id": null,
+      "tie_word_embeddings": true,
+      "_name_or_path": "distilbert-base-uncased-finetuned-sst-2-english",
+      "finetuning_task": "sst-2",
+      "model_type": "distilbert",
+      "output_past": true,
+      "tie_weights_": true,
+      "output_attentions": false
+    },
+    "weight_files_in_repo": [
+      "model.safetensors",
+      "pytorch_model.bin"
+    ],
+    "loaded_weight_format": "safetensors (transformers default when model.safetensors exists)"
+  },
+  "tokenizer": {
+    "class": "BertTokenizer",
+    "is_fast": true,
+    "vocab_size": 30522,
+    "model_max_length": 512,
+    "do_lower_case": true,
+    "do_basic_tokenize": null,
+    "tokenize_chinese_chars": true,
+    "strip_accents": null,
+    "padding_side": "right",
+    "truncation_side": "right",
+    "special_tokens_map": {
+      "unk_token": "[UNK]",
+      "sep_token": "[SEP]",
+      "pad_token": "[PAD]",
+      "cls_token": "[CLS]",
+      "mask_token": "[MASK]"
+    },
+    "all_special_tokens": [
+      "[UNK]",
+      "[SEP]",
+      "[PAD]",
+      "[CLS]",
+      "[MASK]"
+    ],
+    "all_special_ids": [
+      100,
+      102,
+      0,
+      101,
+      103
+    ],
+    "unk_token": "[UNK]",
+    "unk_token_id": 100,
+    "pad_token": "[PAD]",
+    "pad_token_id": 0,
+    "cls_token": "[CLS]",
+    "cls_token_id": 101,
+    "sep_token": "[SEP]",
+    "sep_token_id": 102,
+    "mask_token": "[MASK]",
+    "mask_token_id": 103,
+    "backend": "Tokenizer",
+    "preprocessing": {
+      "text": "WordPiece subword tokenization; lower-cased uncased model; punctuation split",
+      "special_format": "[CLS] tokens [SEP]",
+      "max_length": 512,
+      "truncation": true,
+      "padding": false
+    }
+  },
+  "inference": {
+    "device": "cpu",
+    "eval_mode": true,
+    "no_grad": true,
+    "preprocessing": "tokenizer(text, return_tensors='pt', truncation=True, max_length=512, padding=False)",
+    "postprocessing": "softmax over two logits; argmax label",
+    "predictions": [
+      {
+        "text": "I love this product, it works perfectly.",
+        "note": "clearly positive",
+        "expected_label": "POSITIVE",
+        "matches_expected": true,
+        "predicted_label": "POSITIVE",
+        "score": 0.9998784065246582,
+        "probabilities": {
+          "NEGATIVE": 0.00012159196921857074,
+          "POSITIVE": 0.9998784065246582
+        },
+        "logits": [
+          -4.329166412353516,
+          4.685551643371582
+        ],
+        "tokenization": {
+          "tokens": [
+            "[CLS]",
+            "i",
+            "love",
+            "this",
+            "product",
+            ",",
+            "it",
+            "works",
+            "perfectly",
+            ".",
+            "[SEP]"
+          ],
+          "input_ids": [
+            101,
+            1045,
+            2293,
+            2023,
+            4031,
+            1010,
+            2009,
+            2573,
+            6669,
+            1012,
+            102
+          ],
+          "attention_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "n_tokens": 11,
+          "truncated": false,
+          "unknown_token_count": 0
+        }
+      },
+      {
+        "text": "This was a terrible experience and I want a refund.",
+        "note": "clearly negative",
+        "expected_label": "NEGATIVE",
+        "matches_expected": true,
+        "predicted_label": "NEGATIVE",
+        "score": 0.9990472197532654,
+        "probabilities": {
+          "NEGATIVE": 0.9990472197532654,
+          "POSITIVE": 0.0009527929942123592
+        },
+        "logits": [
+          3.830019950866699,
+          -3.1251397132873535
+        ],
+        "tokenization": {
+          "tokens": [
+            "[CLS]",
+            "this",
+            "was",
+            "a",
+            "terrible",
+            "experience",
+            "and",
+            "i",
+            "want",
+            "a",
+            "ref",
+            "##und",
+            ".",
+            "[SEP]"
+          ],
+          "input_ids": [
+            101,
+            2023,
+            2001,
+            1037,
+            6659,
+            3325,
+            1998,
+            1045,
+            2215,
+            1037,
+            25416,
+            8630,
+            1012,
+            102
+          ],
+          "attention_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "n_tokens": 14,
+          "truncated": false,
+          "unknown_token_count": 0
+        }
+      },
+      {
+        "text": "The hotel room was spotless and the staff were very helpful.",
+        "note": "clearly positive",
+        "expected_label": "POSITIVE",
+        "matches_expected": true,
+        "predicted_label": "POSITIVE",
+        "score": 0.9990110397338867,
+        "probabilities": {
+          "NEGATIVE": 0.0009889506036415696,
+          "POSITIVE": 0.9990110397338867
+        },
+        "logits": [
+          -3.36312198638916,
+          3.5547547340393066
+        ],
+        "tokenization": {
+          "tokens": [
+            "[CLS]",
+            "the",
+            "hotel",
+            "room",
+            "was",
+            "spot",
+            "##less",
+            "and",
+            "the",
+            "staff",
+            "were",
+            "very",
+            "helpful",
+            ".",
+            "[SEP]"
+          ],
+          "input_ids": [
+            101,
+            1996,
+            3309,
+            2282,
+            2001,
+            3962,
+            3238,
+            1998,
+            1996,
+            3095,
+            2020,
+            2200,
+            14044,
+            1012,
+            102
+          ],
+          "attention_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "n_tokens": 15,
+          "truncated": false,
+          "unknown_token_count": 0
+        }
+      },
+      {
+        "text": "I would not recommend this restaurant to anyone.",
+        "note": "negation",
+        "expected_label": "NEGATIVE",
+        "matches_expected": true,
+        "predicted_label": "NEGATIVE",
+        "score": 0.9092096090316772,
+        "probabilities": {
+          "NEGATIVE": 0.9092096090316772,
+          "POSITIVE": 0.09079042822122574
+        },
+        "logits": [
+          1.2409614324569702,
+          -1.0630604028701782
+        ],
+        "tokenization": {
+          "tokens": [
+            "[CLS]",
+            "i",
+            "would",
+            "not",
+            "recommend",
+            "this",
+            "restaurant",
+            "to",
+            "anyone",
+            ".",
+            "[SEP]"
+          ],
+          "input_ids": [
+            101,
+            1045,
+            2052,
+            2025,
+            16755,
+            2023,
+            4825,
+            2000,
+            3087,
+            1012,
+            102
+          ],
+          "attention_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "n_tokens": 11,
+          "truncated": false,
+          "unknown_token_count": 0
+        }
+      },
+      {
+        "text": "The package arrived on Tuesday.",
+        "note": "neutral fact; two-way model is forced to choose",
+        "expected_label": null,
+        "matches_expected": null,
+        "predicted_label": "POSITIVE",
+        "score": 0.9829573035240173,
+        "probabilities": {
+          "NEGATIVE": 0.017042679712176323,
+          "POSITIVE": 0.9829573035240173
+        },
+        "logits": [
+          -2.0326125621795654,
+          2.0222322940826416
+        ],
+        "tokenization": {
+          "tokens": [
+            "[CLS]",
+            "the",
+            "package",
+            "arrived",
+            "on",
+            "tuesday",
+            ".",
+            "[SEP]"
+          ],
+          "input_ids": [
+            101,
+            1996,
+            7427,
+            3369,
+            2006,
+            9857,
+            1012,
+            102
+          ],
+          "attention_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "n_tokens": 8,
+          "truncated": false,
+          "unknown_token_count": 0
+        }
+      }
+    ]
+  },
+  "summary": {
+    "n_examples": 5,
+    "n_clear_examples": 4,
+    "n_clear_correct": 4,
+    "neutral_example_still_forced_to_binary": "The package arrived on Tuesday."
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-aarch64-with-glibc2.43",
+    "numpy": "2.5.5",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "compute": {
+    "load_seconds": 3.713,
+    "total_seconds": 4.392
+  },
+  "notes": [
+    "DistilBERT is encoder-only: every token attends bidirectionally to every other token.",
+    "SST-2 fine-tuning has two labels, so a neutral sentence is still forced to POSITIVE or NEGATIVE.",
+    "Scores are model confidence on this example set, not calibrated probabilities of correctness."
+  ]
+}

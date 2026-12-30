@@ -1,0 +1,58 @@
+Day 17 - Transformers & Attention experiment
+==============================================================
+[corpus] documents=10 train_docs=8 val_docs=2
+[corpus] vocabulary (19): ['\n', ' ', '.', 'a', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'l', 'm', 'n', 'o', 'r', 's', 't', 'w']
+[corpus] block_size=24 train_windows=334 val_windows=81
+[corpus] alignment Y[i,t]=doc[start+t+1] checked=True; shared train/val docs=0
+[model] params=18547 config={'vocab_size': 19, 'd_model': 32, 'n_heads': 4, 'n_layers': 2, 'd_ff': 64, 'max_seq_len': 24, 'causal': True, 'tie_weights': True, 'eps': 1e-05}
+[model] training (seed=0, Adam, teacher forcing at every position)
+epoch   1 | train loss 2.9501 | train acc 0.051 | val loss 2.8204 | val acc 0.197
+epoch  10 | train loss 2.1524 | train acc 0.365 | val loss 2.1487 | val acc 0.371
+epoch  20 | train loss 1.1964 | train acc 0.679 | val loss 1.3957 | val acc 0.650
+epoch  30 | train loss 0.6003 | train acc 0.811 | val loss 0.9940 | val acc 0.733
+[model] final train loss=0.5612 acc=0.820 | val loss=0.9940 ppl=2.70 acc=0.733 | uniform ppl=19.0
+[shapes] X=[2, 4, 8], Wq_Wk_Wv_Wo=[8, 8], Q_projected=[2, 4, 8], Q_per_head=[2, 2, 4, 4], K_per_head=[2, 2, 4, 4], V_per_head=[2, 2, 4, 4], scores_per_head=[2, 2, 4, 4], weights_per_head=[2, 2, 4, 4], context_per_head=[2, 2, 4, 4], concat_heads=[2, 4, 8], output=[2, 4, 8]
+[shapes] all checks passed=True
+[attention trace] tokens t0..t2, d_k=2, scale=1/sqrt(2)
+  scaled scores=
+[[0.7071 0.     0.7071]
+ [0.     0.7071 0.7071]
+ [0.7071 0.7071 1.4142]]
+  causal weights=
+[[1.     0.     0.    ]
+ [0.3302 0.6698 0.    ]
+ [0.2483 0.2483 0.5035]]
+  causal output=
+[[1.     0.    ]
+ [0.3302 0.6698]
+ [1.2552 1.2552]]
+  bidirectional weights=
+[[0.4011 0.1978 0.4011]
+ [0.1978 0.4011 0.4011]
+ [0.2483 0.2483 0.5035]]
+  bidirectional output=
+[[1.2033 1.    ]
+ [1.     1.2033]
+ [1.2552 1.2552]]
+[samples] 6 sampled + 1 greedy continuation, temperature=0.8 top_k=6
+  prompt='the cat ' seed=0 -> 'the cat sa dot.\nthe mat s dog sat t.\nthe log san'
+  prompt='the cat ' seed=1 -> 'the cat ran to the log.\nthe log.\nthe s cat s on '
+  prompt='the dog ' seed=0 -> 'the dog sa at.\nt sa s rat o he logtw the ma.\nthe'
+  prompt='the dog ' seed=1 -> 'the dog sa.\nthe dog ran the lo.\nthe dog mat.\nthe'
+  prompt='a cat ' seed=0 -> 'a cat san tothe mat mat.\na cat re lot g log.\nt'
+  prompt='a cat ' seed=1 -> 'a cat san oton n the log.\nthe mat cat sat n th'
+  greedy -> 'the cat sat on the log.\nthe dog ma s on the log.'
+  diversity: distinct bigram ratio=0.158, repeated bigram fraction=0.968
+[masking audit] same Transformer trained with causal mask vs no mask on random next-token sequences
+  chance=0.167 | causal val acc=0.163 (train 0.453) | bidirectional val acc=0.893 (train 0.938) | gap=0.730
+  conclusions hold: {'causal_is_near_chance': True, 'bidirectional_is_above_chance': True, 'gap_exceeds_half': True, 'same_parameter_count': True}
+[trade-offs] per one layer, d_model=64, ignoring constants
+  T=   8 | attention score entries=      64 | attention MACs~      8192 | recurrent MACs~    32768 | attn/rec=0.25x
+  T=  32 | attention score entries=    1024 | attention MACs~    131072 | recurrent MACs~   131072 | attn/rec=1.00x
+  T= 128 | attention score entries=   16384 | attention MACs~   2097152 | recurrent MACs~   524288 | attn/rec=4.00x
+  T= 512 | attention score entries=  262144 | attention MACs~  33554432 | recurrent MACs~  2097152 | attn/rec=16.00x
+  T=2048 | attention score entries= 4194304 | attention MACs~ 536870912 | recurrent MACs~  8388608 | attn/rec=64.00x
+[architectures] encoder-only (BERT, RoBERTa), decoder-only (GPT-2, GPT-3), encoder-decoder (T5, BART)
+[architectures] matches: sentiment classification -> encoder-only; named entity recognition -> encoder-only; next-token generation -> decoder-only; chat completion -> decoder-only; machine translation -> encoder-decoder; document summarisation -> encoder-decoder
+[artifact] saved model_transformer.npz (151253 bytes); reload matches=True
+[saved] results/metrics.json and results/model_transformer.npz in 8.44s

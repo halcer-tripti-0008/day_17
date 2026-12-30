@@ -1,0 +1,30 @@
+Day 17 - Task C: pretrained Transformer inference
+==============================================================
+[task] binary sentiment classification (SST-2: POSITIVE vs NEGATIVE)
+[model] distilbert-base-uncased-finetuned-sst-2-english
+[architecture] encoder-only DistilBERT | layers=6 heads=12 hidden=768 ffn=3072 vocab=30522 max_positions=512 labels={'0': 'NEGATIVE', '1': 'POSITIVE'}
+[parameters] total=66,955,010
+[tokenizer] BertTokenizer fast=True vocab=30522 max_length=512 lowercase=True
+[tokenizer] special tokens={'unk_token': '[UNK]', 'sep_token': '[SEP]', 'pad_token': '[PAD]', 'cls_token': '[CLS]', 'mask_token': '[MASK]'}
+[inference] 'I love this product, it works perfectly.'
+  -> POSITIVE score=0.9999 probs={'NEGATIVE': 0.0001, 'POSITIVE': 0.9999} expected=POSITIVE OK note=clearly positive
+  tokens (11): ['[CLS]', 'i', 'love', 'this', 'product', ',', 'it', 'works', 'perfectly', '.', '[SEP]']
+  input_ids (11): [101, 1045, 2293, 2023, 4031, 1010, 2009, 2573, 6669, 1012, 102]
+[inference] 'This was a terrible experience and I want a refund.'
+  -> NEGATIVE score=0.9990 probs={'NEGATIVE': 0.999, 'POSITIVE': 0.001} expected=NEGATIVE OK note=clearly negative
+  tokens (14): ['[CLS]', 'this', 'was', 'a', 'terrible', 'experience', 'and', 'i', 'want', 'a', 'ref', '##und', '.', '[SEP]']
+  input_ids (14): [101, 2023, 2001, 1037, 6659, 3325, 1998, 1045, 2215, 1037, 25416, 8630, 1012, 102]
+[inference] 'The hotel room was spotless and the staff were very helpful.'
+  -> POSITIVE score=0.9990 probs={'NEGATIVE': 0.001, 'POSITIVE': 0.999} expected=POSITIVE OK note=clearly positive
+  tokens (15): ['[CLS]', 'the', 'hotel', 'room', 'was', 'spot', '##less', 'and', 'the', 'staff', 'were', 'very', 'helpful', '.', '[SEP]']
+  input_ids (15): [101, 1996, 3309, 2282, 2001, 3962, 3238, 1998, 1996, 3095, 2020, 2200, 14044, 1012, 102]
+[inference] 'I would not recommend this restaurant to anyone.'
+  -> NEGATIVE score=0.9092 probs={'NEGATIVE': 0.9092, 'POSITIVE': 0.0908} expected=NEGATIVE OK note=negation
+  tokens (11): ['[CLS]', 'i', 'would', 'not', 'recommend', 'this', 'restaurant', 'to', 'anyone', '.', '[SEP]']
+  input_ids (11): [101, 1045, 2052, 2025, 16755, 2023, 4825, 2000, 3087, 1012, 102]
+[inference] 'The package arrived on Tuesday.'
+  -> POSITIVE score=0.9830 probs={'NEGATIVE': 0.017, 'POSITIVE': 0.983} expected=None note=neutral fact; two-way model is forced to choose
+  tokens (8): ['[CLS]', 'the', 'package', 'arrived', 'on', 'tuesday', '.', '[SEP]']
+  input_ids (8): [101, 1996, 7427, 3369, 2006, 9857, 1012, 102]
+[summary] clear examples correct: 4/4
+[saved] results/pretrained.json | load=3.71s total=4.39s

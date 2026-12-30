@@ -1,0 +1,17 @@
+GET /health -> 200
+GET /tickets -> 200
+GET /tickets?priority=High&limit=2 -> 200
+POST /tickets -> 201  [valid TicketIn]
+  response keys: assignee, created_at, description, id, priority, status, title
+  Location: /tickets/108
+GET /tickets/108 -> 200
+POST /tickets -> 422  [invalid priority]
+POST /tickets -> 422  [whitespace-only description]
+POST /tickets -> 422  [missing description]
+  detail[0]: {"input": {"priority": "Low", "title": "No description"}, "loc": ["body", "description"], "msg": "Field required", "type": "missing"}
+POST /tickets -> 422  [client tries to set status]
+GET /tickets/9999 -> 404
+GET /model-info -> 200
+POST /generate -> 200  [trained tiny Transformer]
+  text: 'the cat sa dot.\nthe mat '
+POST /generate -> 422  [empty prompt]

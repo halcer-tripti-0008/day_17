@@ -1,0 +1,4 @@
+# Optional only for regenerating results/pretrained.json (Task C).
+# The core lab, API and test suite use requirements.txt (NumPy/FastAPI) only.
+transformers>=4.45
+torch>=2.5
